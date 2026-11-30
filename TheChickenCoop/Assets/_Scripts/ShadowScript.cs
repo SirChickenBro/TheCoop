@@ -53,17 +53,24 @@ public class ShadowScript : NetworkBehaviour, IInteractable
             m_selectionOutline.ToggleOutline(isSelected);
     }
     
+    
     void OnTriggerEnter(Collider collider)
     {
         if (!IsServer)
             return;
-        
+
         if (collider.gameObject.name == "MagicCube")
         {
             shadowDie();
             GameManager.instance.m_cubeHealth.Value--;
             Debug.Log(GameManager.instance.m_cubeHealth.Value);
             GameManager.instance.CheckLossCondition();
+        }
+        
+        if (collider.gameObject.tag == "Wall")
+        {
+            Debug.Log(_destination);
+            _destination =  collider.transform.position;
         }
     }
 }
