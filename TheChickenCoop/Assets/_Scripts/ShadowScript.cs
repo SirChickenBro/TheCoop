@@ -71,6 +71,12 @@ public class ShadowScript : NetworkBehaviour, IInteractable
         {
             Debug.Log(_destination);
             _destination =  collider.transform.position;
+            damageWall(collider.gameObject);
         }
+    }
+
+    void damageWall(GameObject wall)
+    {
+        wall.m_wallDurability -= 25;
     }
 }
