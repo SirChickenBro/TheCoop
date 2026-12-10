@@ -5034,6 +5034,7 @@ GameObject:
   - component: {fileID: 1215657738}
   - component: {fileID: 1215657737}
   - component: {fileID: 1215657736}
+  - component: {fileID: 1215657741}
   - component: {fileID: 1215657740}
   m_Layer: 5
   m_Name: GameUI
@@ -5141,6 +5142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ffc395af350c894ba947a4266f5426c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUI
+  ShowTopMostFoldoutHeaderGroup: 1
   _leaderboardPanel: {fileID: 398785207}
   _woodText: {fileID: 1330513624}
   _stoneText: {fileID: 1986233920}
@@ -5149,6 +5151,33 @@ MonoBehaviour:
   - {fileID: 1463928497}
   - {fileID: 169085099}
   - {fileID: 1817500037}
+--- !u!114 &1215657741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215657735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1444273081
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!4 &1219423514 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7476140631308128885, guid: 35205007bc49b2842aa1b0ad9027cb03, type: 3}

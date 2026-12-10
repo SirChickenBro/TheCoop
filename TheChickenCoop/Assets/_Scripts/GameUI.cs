@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 using TMPro;
 
-public class GameUI : MonoBehaviour
+public class GameUI : NetworkBehaviour
 {
     [SerializeField] private GameObject _leaderboardPanel;
     [SerializeField] private TMP_Text _woodText;
@@ -42,17 +42,25 @@ public class GameUI : MonoBehaviour
         _stoneText.text = "Stone: " + GameManager.instance.m_stoneResource.Value; 
     }
     
-    [Rpc(SendTo.Everyone)]
     public void updateStatsText(PlayerController player)
     {
-        Debug.Log(player.playerNum);
-        Debug.Log(player.kills);
-        Debug.Log(player.gathered);
-        Debug.Log(player.walls);
+        if(!IsServer)
+            return;
 
-        _playerStatsContainers[player.playerNum-1].pName.text = "Player "+player.playerNum;
-        _playerStatsContainers[player.playerNum-1].pWalls.text = "Walls: "+player.walls;
-        _playerStatsContainers[player.playerNum-1].pGathered.text = "Resources: "+player.gathered;
-        _playerStatsContainers[player.playerNum-1].pKills.text = "Kills: "+player.kills;
+        string pnum = "Player #"+player.playerNum;
+        string pwalls = "Walls: "+player.walls;
+        string presources = "Resources: "+player.gathered;
+        string pkills = "Kills: "+player.kills;
+
+        RequestUpdateLeaderboardRPC(player.playerNum, pnum, pwalls, presources, pkills);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void RequestUpdateLeaderboardRPC(int n, string p, string w, string r, string k)
+    {
+        _playerStatsContainers[n-1].pName.text = p;
+        _playerStatsContainers[n-1].pWalls.text = w;
+        _playerStatsContainers[n-1].pGathered.text = r;
+        _playerStatsContainers[n-1].pKills.text = k;
     }
 }
