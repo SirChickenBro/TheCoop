@@ -22,10 +22,7 @@ public class GameManager : NetworkBehaviour
     [SerializeField]
     private Vector3[] m_spawnPositions =
     {
-        new Vector3(-2f, 0f, -2f),
-        new Vector3(2f, 0f, -2f),
-        new Vector3(-2f, 0f, 2f),
-        new Vector3(2f, 0f, 2f)
+        new Vector3(0,0,0)
     };
 
     private readonly Dictionary<ulong, int> m_spawnSlots = new();
