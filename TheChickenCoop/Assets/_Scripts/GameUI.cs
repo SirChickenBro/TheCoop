@@ -19,6 +19,7 @@ public class GameUI : MonoBehaviour
 
     private void Start()
     {
+        _leaderboardPanel.SetActive(false);
         _woodText.text = "Wood: 0";
         _stoneText.text = "Stone: 0";
     }
