@@ -1,4 +1,5 @@
 using System;
+using Unity.Services.Authentication;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -24,11 +25,10 @@ public class PlayerController : NetworkBehaviour
     private NetworkVariable<ulong> m_heldNetworkObjectId = new(ulong.MaxValue);
     private NetworkVariable<ObjectType> m_heldObjectType = new(ObjectType.None);
     
-    private int kills = 0;
-    private int walls = 0;
-    private int gathered = 0;
-    
-    
+    [Header("Hidden")]
+    public int kills = 0;
+    public int walls = 0;
+    public int gathered = 0;
 
     private void Awake()
     {
@@ -99,8 +99,22 @@ public class PlayerController : NetworkBehaviour
             {
                 RequestAttackShadowServerRpc(
                     m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
+                //RequestUpdateStatsTextRPC();
             }
         }
+    }
+    /*
+    [Rpc(SendTo.ClientsAndHost)]
+    private void RequestUpdateStatsTextRPC()
+    {
+        GameUI.instance.updateStatsText();
+    }
+    */
+
+    [Rpc(SendTo.Everyone)]
+    private void RequestUpdateResourcesTextRPC()
+    {
+        GameUI.instance.updateResourceQuanitities();
     }
 
     [Rpc(SendTo.Server)]
@@ -163,12 +177,14 @@ public class PlayerController : NetworkBehaviour
         {
             RequestGiveItemServerRpc(
                 m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
+            RequestUpdateResourcesTextRPC();
         }
         
         if (m_interactionDetector.ClosestInteractable is ResourceWall)
         {
             RequestWallInteractServerRpc(
                 m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
+            RequestUpdateResourcesTextRPC();
         }
     }
 
