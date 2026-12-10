@@ -29,6 +29,8 @@ public class PlayerController : NetworkBehaviour
     public int kills = 0;
     public int walls = 0;
     public int gathered = 0;
+    public int playerNum;
+    
 
     private void Awake()
     {
@@ -103,11 +105,18 @@ public class PlayerController : NetworkBehaviour
             }
         }
     }
-
+    
     [Rpc(SendTo.Server)]
     private void RequestUpdateStatsTextRPC()
     {
-        GameUI.instance.updateStatsText();
+        GameUI.instance.updateStatsText(this);
+    }
+    
+
+    [Rpc(SendTo.Server)]
+    private void RequestUpdateResourcesTextRPC()
+    {
+        GameUI.instance.updateResourceQuanitities();
     }
 
     [Rpc(SendTo.Server)]
@@ -170,12 +179,16 @@ public class PlayerController : NetworkBehaviour
         {
             RequestGiveItemServerRpc(
                 m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
+            RequestUpdateResourcesTextRPC();
+            RequestUpdateStatsTextRPC();
         }
         
         if (m_interactionDetector.ClosestInteractable is ResourceWall)
         {
             RequestWallInteractServerRpc(
                 m_interactionDetector.ClosestInteractable.NetworkObject.NetworkObjectId);
+            RequestUpdateResourcesTextRPC();
+            RequestUpdateStatsTextRPC();
         }
     }
 

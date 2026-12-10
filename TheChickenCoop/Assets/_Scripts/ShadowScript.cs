@@ -78,7 +78,7 @@ public class ShadowScript : NetworkBehaviour, IInteractable
             if (wall.m_wallDurability.Value >= 0)
             {
                 _destination = wall.transform.position;
-                Debug.Log(_destination);
+                //Debug.Log(_destination);
                 wall.onWallDamaged();
             }
         }

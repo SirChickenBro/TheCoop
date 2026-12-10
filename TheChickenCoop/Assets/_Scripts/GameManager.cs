@@ -73,6 +73,7 @@ public class GameManager : NetworkBehaviour
                 m_playerPrefab.transform.rotation);
             player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientID, true);
             m_spawnSlots[clientID] = slot;
+            player.GetComponent<PlayerController>().playerNum=slot+1;
             return;
         }
 
