@@ -38,8 +38,20 @@ public class GameUI : NetworkBehaviour
 
     public void updateResourceQuanitities()
     {
-        _woodText.text = "Wood: " + GameManager.instance.m_woodResource.Value;
-        _stoneText.text = "Stone: " + GameManager.instance.m_stoneResource.Value; 
+        if(!IsServer)
+            return;
+
+        string w = "Wood: " + GameManager.instance.m_woodResource.Value;
+        string s = "Stone: " + GameManager.instance.m_stoneResource.Value;
+
+        RequestUpdateResourceTextRPC(w, s);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    public void RequestUpdateResourceTextRPC(string woodText, string stoneText)
+    {
+        _woodText.text = woodText;
+        _stoneText.text = stoneText;
     }
     
     public void updateStatsText(PlayerController player)
