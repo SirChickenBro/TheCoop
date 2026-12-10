@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2917791025
+  GlobalObjectIdHash: 4250036019
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -180,11 +180,12 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   m_selectionOutline: {fileID: 2526142508673975234}
   m_componentController: {fileID: 7851782358856127994}
-  m_toolTypeRequired: 02000000
+  m_toolTypeRequired: 02000000i
   m_producedObjectType: 4
-  m_amountToSpawn: 3
+  m_amountToSpawn: 2
   m_interactAnimation: {fileID: 1618974883250481536}
   m_itemsAudio: {fileID: 444215310736993372}
+  m_maxHealth: 5
 --- !u!82 &2420558154761132603
 AudioSource:
   m_ObjectHideFlags: 0

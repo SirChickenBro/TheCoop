@@ -40,6 +40,7 @@ public class ResourcePallet : NetworkBehaviour, IInteractable
             if (objectType is ObjectType.Wood)
                 GameManager.instance.m_woodResource.Value += 1000;
 
+            m_stackedResources.Value = 0;
             Debug.Log(GameManager.instance.m_woodResource.Value);
             Debug.Log(GameManager.instance.m_stoneResource.Value);
         }

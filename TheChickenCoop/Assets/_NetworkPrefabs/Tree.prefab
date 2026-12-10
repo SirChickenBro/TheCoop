@@ -331,11 +331,12 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   m_selectionOutline: {fileID: 1393519534522577886}
   m_componentController: {fileID: 7944474458145170037}
-  m_toolTypeRequired: 01000000
+  m_toolTypeRequired: 01000000i
   m_producedObjectType: 3
   m_amountToSpawn: 3
   m_interactAnimation: {fileID: 7906209644133518216}
   m_itemsAudio: {fileID: 8733850935483404999}
+  m_maxHealth: 3
 --- !u!208 &6913714592727101676
 NavMeshObstacle:
   m_ObjectHideFlags: 0

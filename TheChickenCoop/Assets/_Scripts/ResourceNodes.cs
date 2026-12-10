@@ -14,13 +14,16 @@ public class ResourceNodes : NetworkBehaviour, IInteractable
 
     [SerializeField]
     private ObjectType m_producedObjectType;
-    [SerializeField] private int m_amountToSpawn = 3;
+    [SerializeField] private int m_amountToSpawn = 1;
     [SerializeField]
     private InteractAnimation m_interactAnimation;
     [SerializeField]
     private ItemsAudio m_itemsAudio;
 
-    private NetworkVariable<int> m_health = new(3);
+    [SerializeField]
+    private int m_maxHealth;
+    
+    private NetworkVariable<int> m_health = new(1);
 
     private ResourceSpawner m_resourceSpawner;
 
@@ -33,7 +36,7 @@ public class ResourceNodes : NetworkBehaviour, IInteractable
     {
         base.OnNetworkSpawn();
         if (IsServer)
-            m_health.Value = 3;
+            m_health.Value = m_maxHealth;
     }
     
     public void Harvest(ObjectType toolType)
@@ -51,14 +54,14 @@ public class ResourceNodes : NetworkBehaviour, IInteractable
             }
             else
             {
-                m_componentController.SetEnabled(false);
+                m_health.Value = m_maxHealth;
                 for(int i = 0; i<m_amountToSpawn; i++)
                 {
                     Vector3 position = transform.position;
                     position.y = 0;
                     Vector2 offset = UnityEngine.Random.insideUnitCircle;
-                    position.x += offset.x;
-                    position.z += offset.y;
+                    position.x += offset.x * 3;
+                    position.z += offset.y * 3;
                     m_resourceSpawner.SpawnResource(m_producedObjectType, position);
                 }
             }
