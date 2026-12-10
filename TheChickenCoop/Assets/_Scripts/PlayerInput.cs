@@ -33,12 +33,8 @@ public class PlayerInput : NetworkBehaviour
         {
             OnInteractPressed?.Invoke();
         }
-
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            
-        }
-         
     }
+
+   
 
 }

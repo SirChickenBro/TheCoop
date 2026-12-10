@@ -44,12 +44,6 @@ public class GameManager : NetworkBehaviour
             return;
         NetworkManager.OnClientConnectedCallback += SpawnPlayer;
         NetworkManager.SceneManager.OnLoadEventCompleted += HandleSceneLoadCompleted;
-        /*
-        foreach(ResourcePallet pallet in m_pallets)
-        {
-            pallet.OnPalletFilled += CheckWinCondition;
-        }
-        */
     }
 
     public override void OnNetworkDespawn()
@@ -58,14 +52,6 @@ public class GameManager : NetworkBehaviour
         {
             NetworkManager.OnClientConnectedCallback -= SpawnPlayer;
             NetworkManager.SceneManager.OnLoadEventCompleted -= HandleSceneLoadCompleted;
-            
-            
-            /*
-            foreach (ResourcePallet pallet in m_pallets)
-            {
-                pallet.OnPalletFilled -= CheckWinCondition;
-            }
-            */
         }
         m_spawnSlots.Clear();
 
@@ -106,22 +92,6 @@ public class GameManager : NetworkBehaviour
             SpawnPlayer(clientId);
         }
     }
-
-       /*
-    private void CheckWinCondition()
-    {
-        int points = 0;
-        foreach(ResourcePallet pallet in m_pallets)
-        {
-            points += pallet.StackedResources;
-        }
-
-        if(points >= m_pallets.Count * 3)
-        {
-            NetworkManager.SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
-        }
-    }
-       */
     
     public void CheckLossCondition()
     {

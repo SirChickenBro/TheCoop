@@ -4075,7 +4075,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: Player Stats
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5027,6 +5027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUI
   _leaderboardPanel: {fileID: 398785207}
+  _ChatBoxContainer: {fileID: 6949330071286439088, guid: 682a84ddd8a13ca43885ad0f11bbb28f, type: 3}
 --- !u!4 &1219423514 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7476140631308128885, guid: 35205007bc49b2842aa1b0ad9027cb03, type: 3}
