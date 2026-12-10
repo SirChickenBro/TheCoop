@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 using TMPro;
 
 public class GameUI : MonoBehaviour
@@ -39,7 +40,8 @@ public class GameUI : MonoBehaviour
         _woodText.text = "Wood: " + GameManager.instance.m_woodResource.Value;
         _stoneText.text = "Stone: " + GameManager.instance.m_stoneResource.Value; 
     }
-
+    
+    [Rpc(SendTo.Everyone)]
     public void updateStatsText(PlayerController player)
     {
         Debug.Log(player.playerNum);
