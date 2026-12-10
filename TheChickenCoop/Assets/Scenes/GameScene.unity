@@ -2287,6 +2287,9 @@ MonoBehaviour:
     m_InternalValue: 25
   m_spawnPositions:
   - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
 --- !u!4 &299045880
 Transform:
   m_ObjectHideFlags: 0
