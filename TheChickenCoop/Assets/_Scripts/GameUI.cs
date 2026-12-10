@@ -7,6 +7,8 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TMP_Text _woodText;
     [SerializeField] private TMP_Text _stoneText;
 
+    [SerializeField] private GameObject[] _playerStatsContainer;
+
     public static GameUI instance;
 
     private void Awake()

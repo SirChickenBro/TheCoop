@@ -106,14 +106,14 @@ public class PlayerController : NetworkBehaviour
         }
     }
     
-    [Rpc(SendTo.ClientsAndHost)]
+    [Rpc(SendTo.Server)]
     private void RequestUpdateStatsTextRPC()
     {
         GameUI.instance.updateStatsText(this);
     }
     
 
-    [Rpc(SendTo.Everyone)]
+    [Rpc(SendTo.Server)]
     private void RequestUpdateResourcesTextRPC()
     {
         GameUI.instance.updateResourceQuanitities();
