@@ -233,6 +233,7 @@ public class PlayerController : NetworkBehaviour
         {
             m_heldObjectType.Value = ObjectType.None;
             m_heldNetworkObjectId.Value = ulong.MaxValue;
+            gathered += 1;
         }
     }
 
