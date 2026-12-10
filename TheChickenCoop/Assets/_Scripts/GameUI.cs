@@ -7,7 +7,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TMP_Text _woodText;
     [SerializeField] private TMP_Text _stoneText;
 
-    [SerializeField] private GameObject[] _playerStatsContainer;
+    [SerializeField] private PlayerStatsContainer[] _playerStatsContainers;
 
     public static GameUI instance;
 
@@ -46,5 +46,10 @@ public class GameUI : MonoBehaviour
         Debug.Log(player.kills);
         Debug.Log(player.gathered);
         Debug.Log(player.walls);
+
+        _playerStatsContainers[player.playerNum-1].pName.text = "Player "+player.playerNum;
+        _playerStatsContainers[player.playerNum-1].pWalls.text = "Walls: "+player.walls;
+        _playerStatsContainers[player.playerNum-1].pGathered.text = "Resources: "+player.gathered;
+        _playerStatsContainers[player.playerNum-1].pKills.text = "Kills: "+player.kills;
     }
 }
