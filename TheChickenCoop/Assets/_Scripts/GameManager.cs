@@ -8,8 +8,6 @@ using UnityEngine.SceneManagement;
 public class GameManager : NetworkBehaviour
 {
     [SerializeField]
-    private MultiplayerUI m_multiplayerUI;
-    [SerializeField]
     private GameObject m_playerPrefab;
 
     [SerializeField]
@@ -36,12 +34,7 @@ public class GameManager : NetworkBehaviour
 
     private void Start()
     {
-        if(m_multiplayerUI != null)
-        {
-            m_multiplayerUI.OnStartHost += StartHost;
-            m_multiplayerUI.OnStartClient += StartClient;
-            m_multiplayerUI.OnDisconnectClient += DisconnectClient;
-        }
+
     }
     
     public override void OnNetworkSpawn()
@@ -77,12 +70,6 @@ public class GameManager : NetworkBehaviour
         m_spawnSlots.Clear();
 
         base.OnNetworkDespawn();
-    }
-
-    private void DisconnectClient()
-    {
-        m_multiplayerUI.EnableButtons();
-        NetworkManager.Shutdown();
     }
 
     private void SpawnPlayer(ulong clientID)
@@ -147,24 +134,4 @@ public class GameManager : NetworkBehaviour
             //NetworkManager.SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
         }
     }
-
-    private void StartClient()
-    {
-        if (NetworkManager.IsListening)
-            return;
-
-        m_multiplayerUI.DisableButtons();
-        NetworkManager.StartClient();
-    }
-
-    private void StartHost()
-    {
-        if (NetworkManager.IsListening)
-            return;
-            
-        m_multiplayerUI.DisableButtons();
-        NetworkManager.StartHost();
-    }
-
-    
 }
