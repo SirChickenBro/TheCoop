@@ -69,16 +69,22 @@ public class ShadowScript : NetworkBehaviour, IInteractable
         
         if (collider.gameObject.tag == "Wall")
         {
-            Debug.Log(_destination);
-            _destination =  collider.transform.position;
-            //damageWall(collider.gameObject);
+            ResourceWall wall = collider.gameObject.GetComponent<ResourceWall>();
+            if (wall.m_wallDurability.Value >= 0)
+            {
+                _destination = wall.transform.position;
+                Debug.Log(_destination);
+                wall.onWallDamaged();
+            }
         }
     }
-
-    /*
-    void damageWall(GameObject wall)
+    
+    void OnTriggerExit(Collider collider)
     {
-        wall.m_wallDurability -= 25;
+        if (!IsServer)
+            return;
+        
+        _destination =  Vector3.zero;
     }
-    */
+
 }

@@ -125,6 +125,25 @@ public class ResourceWall : NetworkBehaviour, IInteractable
         }  
     }
 
+    public void onWallDamaged()
+    {
+        if (!IsServer)
+            return;
+        if (m_wallDurability.Value <= 0)
+            return;
+        
+        Debug.Log("Wall Damaged");
+        
+        m_wallDurability.Value-=25;
+        Debug.Log(m_wallDurability.Value);
+
+        if (m_wallDurability.Value <= 0)
+        {
+            onWallDestroyed();
+            m_wallDurability.Value = 0;
+        }
+    }
+
     public void onWallDestroyed()
     {
         if (!IsServer)

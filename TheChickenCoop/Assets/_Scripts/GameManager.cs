@@ -143,7 +143,8 @@ public class GameManager : NetworkBehaviour
         
         if(m_cubeHealth.Value <= 0)
         {
-            NetworkManager.SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
+            
+            //NetworkManager.SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
         }
     }
 
