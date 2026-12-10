@@ -23,6 +23,12 @@ public class PlayerController : NetworkBehaviour
     private ResourceSpawner m_resourceSpawner;
     private NetworkVariable<ulong> m_heldNetworkObjectId = new(ulong.MaxValue);
     private NetworkVariable<ObjectType> m_heldObjectType = new(ObjectType.None);
+    
+    private int kills = 0;
+    private int walls = 0;
+    private int gathered = 0;
+    
+    
 
     private void Awake()
     {
@@ -120,7 +126,8 @@ public class PlayerController : NetworkBehaviour
         if (!target.TryGetComponent(out ShadowScript shadow))
             return;
 
-        shadow.getChopped();
+        kills += shadow.getChopped();
+        Debug.Log(kills);
     }
 
     private void HandleItemOnJoin()
@@ -179,7 +186,8 @@ public class PlayerController : NetworkBehaviour
         }
 
         Debug.Log("Wall Interact Requested");
-            wall.buildWall(m_heldObjectType.Value);
+        walls += wall.buildWall(m_heldObjectType.Value);
+        Debug.Log(walls);
     }
 
     [Rpc(SendTo.Server)]

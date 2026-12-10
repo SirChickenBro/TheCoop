@@ -30,12 +30,17 @@ public class ShadowScript : NetworkBehaviour, IInteractable
         base.OnDestroy();
     }
 
-    public void getChopped()
+    public int getChopped()
     {
         m_health.Value--;
         Debug.Log(m_health.Value);
         if (m_health.Value < 1)
+        {
             shadowDie();
+            return 1;
+        }
+
+        return 0;
     }
 
     public void shadowDie()

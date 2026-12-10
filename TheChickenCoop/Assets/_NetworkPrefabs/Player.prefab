@@ -659,13 +659,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 8b3981fad96f803419391e4b939e0f85, type: 2}
     - target: {fileID: 5866666021909216657, guid: 917b8ee0c2c9bf84385515b6fd3723be, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'upperleg.l'\n\tTransform 'upperleg.r'\n\tTransform
-        'hips'\n\tTransform 'upperarm.r'\n\tTransform 'lowerarm.r'\n\tTransform 'upperarm.l'\n\tTransform
-        'chest'\n\tTransform 'lowerarm.l'\n\tTransform 'lowerleg.r'\n\tTransform
-        'lowerleg.l'\n\tand more ...\n\tFrom animation clip 'Interact'\n\tFrom animation
-        clip 'Idle_A'\n\tFrom animation clip 'Walking_A'"
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'upperleg.l'\n\tTransform 'upperleg.r'\n\tTransform 'hips'\n\tTransform 'upperarm.r'\n\tTransform 'lowerarm.r'\n\tTransform 'upperarm.l'\n\tTransform 'chest'\n\tTransform 'lowerarm.l'\n\tTransform 'lowerleg.r'\n\tTransform 'lowerleg.l'\n\tand more ...\n\tFrom animation clip 'Interact'\n\tFrom animation clip 'Idle_A'\n\tFrom animation clip 'Walking_A'"
       objectReference: {fileID: 0}
     - target: {fileID: 7397162098512366591, guid: 917b8ee0c2c9bf84385515b6fd3723be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

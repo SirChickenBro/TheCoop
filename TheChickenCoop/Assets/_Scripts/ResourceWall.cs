@@ -40,19 +40,19 @@ public class ResourceWall : NetworkBehaviour, IInteractable
         canBeRepaired = false;
     }
 
-    public void buildWall(ObjectType objectType)
+    public int buildWall(ObjectType objectType)
     {
         if (IsServer == false)
-            return;
+            return 0;
         if (m_wallDurability.Value > 0)
-            return;
+            return 0;
         if(m_wallDurability.Value <= 0 || m_currentObjectType == ObjectType.None)
             m_currentObjectType = objectType;
 
         if (m_currentObjectType == ObjectType.Stone)
         {
             if (GameManager.instance.m_stoneResource.Value < 200)
-                return;
+                return 0;
 
             GameManager.instance.m_stoneResource.Value -= 200;
             m_stoneWallController.SetEnabled(true);
@@ -65,7 +65,7 @@ public class ResourceWall : NetworkBehaviour, IInteractable
         if (m_currentObjectType == ObjectType.Wood)
         {
             if (GameManager.instance.m_woodResource.Value < 100)
-                return;
+                return 0;
 
             GameManager.instance.m_woodResource.Value -= 100;
             m_woodWallController.SetEnabled(true);
@@ -76,6 +76,7 @@ public class ResourceWall : NetworkBehaviour, IInteractable
         }
 
         m_obstacleIsActive.SetEnabled(true);
+        return 1;
     }
 
     public void upgradeWall()
