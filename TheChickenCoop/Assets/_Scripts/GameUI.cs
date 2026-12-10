@@ -16,8 +16,8 @@ public class GameUI : MonoBehaviour
 
     private void Start()
     {
-        _woodText.text += " 0";
-        _stoneText.text += " 0";
+        _woodText.text = "Wood: 0";
+        _stoneText.text = "Stone: 0";
     }
     
     public void OnToggleLeaderboard()
@@ -36,5 +36,13 @@ public class GameUI : MonoBehaviour
     {
         _woodText.text = "Wood: " + GameManager.instance.m_woodResource.Value;
         _stoneText.text = "Stone: " + GameManager.instance.m_stoneResource.Value; 
+    }
+
+    public void updateStatsText(PlayerController player)
+    {
+        Debug.Log(player.playerNum);
+        Debug.Log(player.kills);
+        Debug.Log(player.gathered);
+        Debug.Log(player.walls);
     }
 }
